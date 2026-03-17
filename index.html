@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🪨 Stone Age GUI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fire torch canvas overlay -->
+  <canvas id="fireCanvas"></canvas>
+
+  <!-- Background cave wall -->
+  <div class="cave-wall">
+    <div class="rock-overlay"></div>
+  </div>
+
+  <!-- Torch flicker lights -->
+  <div class="torch torch-left">
+    <div class="torch-flame" id="flameLeft">🔥</div>
+    <div class="torch-stick"></div>
+  </div>
+  <div class="torch torch-right">
+    <div class="torch-flame" id="flameRight">🔥</div>
+    <div class="torch-stick"></div>
+  </div>
+
+  <!-- Main container -->
+  <div class="container">
+
+    <!-- Header -->
+    <header class="cave-header">
+      <div class="header-art">
+        <svg class="petroglyph-banner" viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Running mammoth -->
+          <g transform="translate(20,20)">
+            <ellipse cx="40" cy="55" rx="28" ry="18" fill="#6b4c2a" opacity="0.7"/>
+            <circle cx="60" cy="40" r="14" fill="#6b4c2a" opacity="0.7"/>
+            <path d="M55,40 Q65,20 70,15" stroke="#6b4c2a" stroke-width="4" fill="none" opacity="0.7"/>
+            <path d="M70,15 Q75,10 72,5" stroke="#6b4c2a" stroke-width="3" fill="none" opacity="0.7"/>
+            <line x1="20" y1="65" x2="15" y2="85" stroke="#6b4c2a" stroke-width="4" opacity="0.7"/>
+            <line x1="30" y1="68" x2="28" y2="88" stroke="#6b4c2a" stroke-width="4" opacity="0.7"/>
+            <line x1="50" y1="68" x2="48" y2="88" stroke="#6b4c2a" stroke-width="4" opacity="0.7"/>
+            <line x1="60" y1="65" x2="65" y2="85" stroke="#6b4c2a" stroke-width="4" opacity="0.7"/>
+          </g>
+          <!-- Stick figure human with spear -->
+          <g transform="translate(140,15)">
+            <circle cx="20" cy="20" r="8" fill="#5a3e1b" opacity="0.7"/>
+            <line x1="20" y1="28" x2="20" y2="65" stroke="#5a3e1b" stroke-width="4" opacity="0.7"/>
+            <line x1="20" y1="40" x2="5" y2="30" stroke="#5a3e1b" stroke-width="3" opacity="0.7"/>
+            <line x1="5" y1="30" x2="-5" y2="15" stroke="#5a3e1b" stroke-width="3" opacity="0.7"/>
+            <line x1="20" y1="40" x2="38" y2="35" stroke="#5a3e1b" stroke-width="3" opacity="0.7"/>
+            <line x1="20" y1="65" x2="10" y2="88" stroke="#5a3e1b" stroke-width="4" opacity="0.7"/>
+            <line x1="20" y1="65" x2="30" y2="88" stroke="#5a3e1b" stroke-width="4" opacity="0.7"/>
+          </g>
+          <!-- Sun symbol -->
+          <g transform="translate(240,10)">
+            <circle cx="30" cy="30" r="16" fill="none" stroke="#8b6914" stroke-width="3" opacity="0.6"/>
+            <line x1="30" y1="5" x2="30" y2="0" stroke="#8b6914" stroke-width="3" opacity="0.6"/>
+            <line x1="30" y1="55" x2="30" y2="60" stroke="#8b6914" stroke-width="3" opacity="0.6"/>
+            <line x1="5" y1="30" x2="0" y2="30" stroke="#8b6914" stroke-width="3" opacity="0.6"/>
+            <line x1="55" y1="30" x2="60" y2="30" stroke="#8b6914" stroke-width="3" opacity="0.6"/>
+            <line x1="12" y1="12" x2="8" y2="8" stroke="#8b6914" stroke-width="3" opacity="0.6"/>
+            <line x1="48" y1="48" x2="52" y2="52" stroke="#8b6914" stroke-width="3" opacity="0.6"/>
+            <line x1="48" y1="12" x2="52" y2="8" stroke="#8b6914" stroke-width="3" opacity="0.6"/>
+            <line x1="12" y1="48" x2="8" y2="52" stroke="#8b6914" stroke-width="3" opacity="0.6"/>
+          </g>
+          <!-- Hand prints -->
+          <g transform="translate(340,25)" opacity="0.6">
+            <ellipse cx="20" cy="40" rx="14" ry="18" fill="#8b4513"/>
+            <rect x="7" y="22" width="5" height="22" rx="2" fill="#8b4513"/>
+            <rect x="14" y="18" width="5" height="25" rx="2" fill="#8b4513"/>
+            <rect x="21" y="17" width="5" height="26" rx="2" fill="#8b4513"/>
+            <rect x="28" y="20" width="5" height="23" rx="2" fill="#8b4513"/>
+          </g>
+          <!-- Deer/reindeer -->
+          <g transform="translate(420,15)" opacity="0.65">
+            <ellipse cx="35" cy="55" rx="22" ry="14" fill="#7a5230"/>
+            <circle cx="52" cy="42" r="10" fill="#7a5230"/>
+            <line x1="52" y1="32" x2="48" y2="15" stroke="#7a5230" stroke-width="3"/>
+            <line x1="48" y1="15" x2="40" y2="5" stroke="#7a5230" stroke-width="2"/>
+            <line x1="48" y1="15" x2="56" y2="5" stroke="#7a5230" stroke-width="2"/>
+            <line x1="52" y1="32" x2="58" y2="15" stroke="#7a5230" stroke-width="3"/>
+            <line x1="58" y1="15" x2="52" y2="5" stroke="#7a5230" stroke-width="2"/>
+            <line x1="58" y1="15" x2="64" y2="5" stroke="#7a5230" stroke-width="2"/>
+            <line x1="20" y1="64" x2="18" y2="82" stroke="#7a5230" stroke-width="3"/>
+            <line x1="30" y1="67" x2="29" y2="85" stroke="#7a5230" stroke-width="3"/>
+            <line x1="40" y1="67" x2="41" y2="85" stroke="#7a5230" stroke-width="3"/>
+            <line x1="50" y1="64" x2="52" y2="82" stroke="#7a5230" stroke-width="3"/>
+          </g>
+          <!-- Arrow -->
+          <g transform="translate(540,35)" opacity="0.6">
+            <line x1="0" y1="30" x2="80" y2="30" stroke="#5a3e1b" stroke-width="3"/>
+            <polygon points="80,30 68,22 68,38" fill="#5a3e1b"/>
+            <line x1="5" y1="30" x2="0" y2="20" stroke="#5a3e1b" stroke-width="2"/>
+            <line x1="5" y1="30" x2="0" y2="40" stroke="#5a3e1b" stroke-width="2"/>
+          </g>
+          <!-- Spiral / tribal symbol -->
+          <g transform="translate(660,20)" opacity="0.6">
+            <path d="M30,30 m15,0 a15,15 0 1,0 -30,0 a20,20 0 1,0 40,0 a25,25 0 1,0 -50,0" 
+                  fill="none" stroke="#6b4c2a" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+      <h1 class="cave-title">
+        <span class="title-char">🪨</span>
+        <span>STONE</span>
+        <span>AGE</span>
+        <span>GUI</span>
+        <span class="title-char">🦣</span>
+      </h1>
+      <p class="cave-subtitle">UGH! BEHOLD THE POWER OF THE ANCIENT WEB</p>
+    </header>
+
+    <!-- Cave art gallery row -->
+    <section class="cave-gallery">
+      <div class="cave-stone stone-carving" onclick="triggerRumble(this)">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="50" cy="60" rx="32" ry="20" fill="#5a3319" opacity="0.8"/>
+          <circle cx="65" cy="45" r="14" fill="#5a3319" opacity="0.8"/>
+          <path d="M60,45 Q68,28 72,22" stroke="#5a3319" stroke-width="5" fill="none" opacity="0.8"/>
+          <path d="M72,22 Q76,15 70,10" stroke="#5a3319" stroke-width="4" fill="none" opacity="0.8"/>
+          <line x1="35" y1="72" x2="32" y2="90" stroke="#5a3319" stroke-width="5" opacity="0.8"/>
+          <line x1="45" y1="75" x2="43" y2="93" stroke="#5a3319" stroke-width="5" opacity="0.8"/>
+          <line x1="58" y1="75" x2="57" y2="93" stroke="#5a3319" stroke-width="5" opacity="0.8"/>
+          <line x1="68" y1="72" x2="71" y2="90" stroke="#5a3319" stroke-width="5" opacity="0.8"/>
+        </svg>
+        <span>MAMMOTH</span>
+      </div>
+      <div class="cave-stone stone-carving" onclick="triggerRumble(this)">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="28" r="12" fill="#5a3319" opacity="0.8"/>
+          <line x1="50" y1="40" x2="50" y2="72" stroke="#5a3319" stroke-width="6" opacity="0.8"/>
+          <line x1="50" y1="52" x2="30" y2="42" stroke="#5a3319" stroke-width="5" opacity="0.8"/>
+          <line x1="30" y1="42" x2="15" y2="30" stroke="#5a3319" stroke-width="4" opacity="0.8"/>
+          <polygon points="15,30 8,26 10,35" fill="#5a3319" opacity="0.8"/>
+          <line x1="50" y1="52" x2="70" y2="45" stroke="#5a3319" stroke-width="5" opacity="0.8"/>
+          <line x1="50" y1="72" x2="38" y2="93" stroke="#5a3319" stroke-width="6" opacity="0.8"/>
+          <line x1="50" y1="72" x2="62" y2="93" stroke="#5a3319" stroke-width="6" opacity="0.8"/>
+        </svg>
+        <span>HUNTER</span>
+      </div>
+      <div class="cave-stone stone-carving" onclick="triggerRumble(this)">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="20" fill="none" stroke="#5a3319" stroke-width="5" opacity="0.8"/>
+          <line x1="50" y1="18" x2="50" y2="10" stroke="#5a3319" stroke-width="4" opacity="0.8"/>
+          <line x1="50" y1="82" x2="50" y2="90" stroke="#5a3319" stroke-width="4" opacity="0.8"/>
+          <line x1="18" y1="50" x2="10" y2="50" stroke="#5a3319" stroke-width="4" opacity="0.8"/>
+          <line x1="82" y1="50" x2="90" y2="50" stroke="#5a3319" stroke-width="4" opacity="0.8"/>
+          <line x1="28" y1="28" x2="22" y2="22" stroke="#5a3319" stroke-width="4" opacity="0.8"/>
+          <line x1="72" y1="72" x2="78" y2="78" stroke="#5a3319" stroke-width="4" opacity="0.8"/>
+          <line x1="72" y1="28" x2="78" y2="22" stroke="#5a3319" stroke-width="4" opacity="0.8"/>
+          <line x1="28" y1="72" x2="22" y2="78" stroke="#5a3319" stroke-width="4" opacity="0.8"/>
+          <circle cx="50" cy="50" r="6" fill="#5a3319" opacity="0.8"/>
+        </svg>
+        <span>SUN GOD</span>
+      </div>
+      <div class="cave-stone stone-carving" onclick="triggerRumble(this)">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="50" cy="65" rx="18" ry="24" fill="#5a3319" opacity="0.8"/>
+          <rect x="33" y="38" width="7" height="30" rx="3" fill="#5a3319" opacity="0.8"/>
+          <rect x="42" y="33" width="7" height="34" rx="3" fill="#5a3319" opacity="0.8"/>
+          <rect x="51" y="32" width="7" height="35" rx="3" fill="#5a3319" opacity="0.8"/>
+          <rect x="60" y="36" width="7" height="32" rx="3" fill="#5a3319" opacity="0.8"/>
+        </svg>
+        <span>HAND MARK</span>
+      </div>
+      <div class="cave-stone stone-carving" onclick="triggerRumble(this)">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50,90 C30,80 20,65 25,50 C28,40 35,38 30,25 C40,35 38,42 45,38 C42,28 48,15 50,10 C52,15 58,28 55,38 C62,42 60,35 70,25 C65,38 72,40 75,50 C80,65 70,80 50,90 Z"
+                fill="#5a3319" opacity="0.8"/>
+        </svg>
+        <span>FIRE SPIRIT</span>
+      </div>
+    </section>
+
+    <!-- Interactive Controls Panel -->
+    <section class="controls-panel">
+      <div class="stone-panel">
+        <h2 class="panel-title">⚡ TRIBAL CONTROLS ⚡</h2>
+
+        <div class="button-row">
+          <button class="stone-btn" onclick="makeFire()" id="fireBtn">
+            <span class="btn-icon">🔥</span>
+            <span>MAKE FIRE</span>
+          </button>
+          <button class="stone-btn" onclick="huntMammoth()" id="huntBtn">
+            <span class="btn-icon">🦣</span>
+            <span>HUNT!</span>
+          </button>
+          <button class="stone-btn" onclick="doRainDance()" id="danceBtn">
+            <span class="btn-icon">🌧️</span>
+            <span>RAIN DANCE</span>
+          </button>
+          <button class="stone-btn danger" onclick="triggerVolcano()" id="volcanoBtn">
+            <span class="btn-icon">🌋</span>
+            <span>VOLCANO!</span>
+          </button>
+        </div>
+
+        <!-- Tribe progress bars -->
+        <div class="tribe-stats">
+          <div class="stat-row">
+            <span class="stat-label">🥩 FOOD</span>
+            <div class="stone-progress">
+              <div class="progress-fill food-fill" id="foodBar" style="width: 60%"></div>
+            </div>
+            <span class="stat-val" id="foodVal">60</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">🔥 FIRE</span>
+            <div class="stone-progress">
+              <div class="progress-fill fire-fill" id="fireBar" style="width: 40%"></div>
+            </div>
+            <span class="stat-val" id="fireVal">40</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">💪 TRIBE</span>
+            <div class="stone-progress">
+              <div class="progress-fill tribe-fill" id="tribeBar" style="width: 75%"></div>
+            </div>
+            <span class="stat-val" id="tribeVal">75</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">🌧️ RAIN</span>
+            <div class="stone-progress">
+              <div class="progress-fill rain-fill" id="rainBar" style="width: 25%"></div>
+            </div>
+            <span class="stat-val" id="rainVal">25</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Tribe message log -->
+    <section class="message-log-section">
+      <div class="stone-tablet">
+        <h2 class="panel-title">📜 CAVE CHRONICLES</h2>
+        <div class="message-log" id="messageLog">
+          <div class="log-entry">🌅 NEW DAY BEGIN... TRIBE AWAKE!</div>
+          <div class="log-entry">🦴 ELDER SAY: FIND FOOD OR TRIBE HUNGRY!</div>
+          <div class="log-entry">🪨 STONE SPEAK TO YOU... LISTEN...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tribal counter / clicker -->
+    <section class="clicker-section">
+      <div class="stone-panel clicker-panel">
+        <h2 class="panel-title">🥁 TRIBAL DRUM</h2>
+        <div class="drum-container">
+          <button class="drum-btn" id="drumBtn" onclick="beatDrum()">
+            <span class="drum-icon">🥁</span>
+          </button>
+          <div class="drum-count">
+            <span class="count-label">BEATS:</span>
+            <span class="count-value" id="drumCount">0</span>
+          </div>
+          <div class="drum-power" id="drumPower">UGH...</div>
+        </div>
+      </div>
+
+      <!-- Stone wheel invention -->
+      <div class="stone-panel wheel-panel">
+        <h2 class="panel-title">⚙️ INVENT WHEEL</h2>
+        <div class="wheel-container">
+          <div class="stone-wheel" id="stoneWheel" onclick="spinWheel()">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="50" cy="50" r="46" fill="#8b7355" stroke="#5a3e1b" stroke-width="4"/>
+              <circle cx="50" cy="50" r="10" fill="#5a3e1b"/>
+              <line x1="50" y1="10" x2="50" y2="90" stroke="#5a3e1b" stroke-width="4"/>
+              <line x1="10" y1="50" x2="90" y2="50" stroke="#5a3e1b" stroke-width="4"/>
+              <line x1="22" y1="22" x2="78" y2="78" stroke="#5a3e1b" stroke-width="4"/>
+              <line x1="78" y1="22" x2="22" y2="78" stroke="#5a3e1b" stroke-width="4"/>
+            </svg>
+          </div>
+          <div class="wheel-status" id="wheelStatus">CLICK TO SPIN!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Particle burst canvas -->
+    <canvas id="burstCanvas"></canvas>
+
+  </div><!-- end .container -->
+
+  <!-- Rumble overlay -->
+  <div class="rumble-overlay" id="rumbleOverlay"></div>
+
+  <!-- Footer -->
+  <footer class="cave-footer">
+    <p>🪨 MADE WITH BARE HANDS AND SHARP ROCKS • CIRCA 10,000 BC 🪨</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
